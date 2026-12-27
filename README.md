@@ -4,6 +4,31 @@
 
 A reusable Codex skill for planning, designing, reviewing and revising presentations.
 
+## 0.2.0 · PPT 去 AI 味，先保住逻辑
+
+三个并列目标可以排成三栏。输入、判断、输出如果也排成三栏，听众可能看不出判断失败后会发生什么。Presentation Studio 会先核对内容关系，再决定哪里该留、哪里该改。讲稿也一样，改掉套话的同时，要保住数字、来源、否定词和结论成立的条件。
+
+[原稿对照与中文指南 PDF](examples/style-lab/style-review.pdf) · [下载三种可编辑样页 PPTX](examples/style-lab/study-space-styles.pptx?raw=true) · [查阅判断方法和参考资料](plugins/presentation-studio/skills/presentation-studio/references/style-review.md)
+
+![同题对照。答辩用表格核对输入，技术讲解突出有效期，课堂开场从余座问题切入。](examples/style-lab/overview.png)
+
+上图为封面和三种备选页面。模拟教室共 30 座，已占 12 座。记录恰好 180 秒时仍有效，超过 180 秒才隐藏数字。把“超过”改成“达到”会改变程序含义。改写后需要拿边界情况再核对一次。
+
+```text
+使用 $presentation-studio 帮我审查这份 PPT 的 AI 味。只给建议，先不要改文件。
+指出哪些版式让人误解了先后或主次，哪些重复是比较数据所必需的。
+把最空泛的两句改成我能在答辩时说出来的话，保留来源、条件和例外。
+```
+
+可选的本地工具能在 PPTX 里找出相邻页布局相似、同排重复容器、反复转折或结论过强的线索。在仓库根目录使用 Python 3.9 或更新版本运行，无需安装依赖。
+
+```bash
+python3 plugins/presentation-studio/skills/presentation-studio/scripts/review_pptx.py examples/study-space/output/study-space-demo.pptx --json
+python3 -B -m unittest discover -s tests -v
+```
+
+工具只读取本地文件，报告不含正文摘录。它不会判断作者身份，也不会修改原稿。零提示仍需看图、读稿和核对证据。例如，旧稿第 2 页的末句重复解释了前文，结构扫描无法发现这个问题。手册里展示了实际改法。公开讨论只用来发现值得复核的现象，不能代表所有人的偏好。
+
 ## 先看一套完整示例
 
 **《出发前，先看看哪里有空座》** 是一个 7 页、预计 4 分钟的虚构课程项目。第 4 页用可编辑流程图解释异常处理，第 5 页用原生表格核对五组模拟输入，第 6 页把其中一组结果放进界面。每页的演讲者备注都附有讲述建议和来源。
@@ -30,7 +55,7 @@ python3 examples/study-space/simulate.py
 
 ## 当前版本
 
-0.1.0 包含 Skill 指令、六份参考规范、匿名教学案例、完整示例和 Codex 插件入口。生成演示文件需要当前环境提供相应的制作和渲染工具。
+0.2.0 包含 Skill 指令、七份参考规范、只读检查工具、匿名教学案例、完整示例、风格对照和 Codex 插件入口。生成演示文件需要当前环境提供相应的制作和渲染工具。
 
 ## 能做什么
 
@@ -112,19 +137,24 @@ PY
 
 ```text
 .agents/plugins/marketplace.json
+examples/style-lab/   # 三种可编辑样页、对照指南和预览
+tests/                # 检查工具的行为测试
 examples/study-space/  # 任务书、输入、模拟程序、逐页设计、成品、预览和验收记录
 plugins/presentation-studio/
   .codex-plugin/plugin.json
   skills/presentation-studio/
     SKILL.md
     agents/openai.yaml
-    references/       # 叙事、排版、风格、演讲、验收、修改
+    references/       # 叙事、排版、风格、演讲、验收、修改、视觉与表达审查
+    scripts/          # 可选的只读 PPTX 检查工具
     examples/        # 匿名教学案例
 ```
 
 ## English
 
 Presentation Studio is a Codex workflow skill for slide planning, storytelling, layout decisions, speaker support, evidence-based review and focused revisions.
+
+Version 0.2.0 adds a [style review guide](examples/style-lab/style-review.pdf) and [three editable treatments of the same data](examples/style-lab/study-space-styles.pptx?raw=true). Use the optional local Python 3.9+ checker above to flag repeated layouts or formulaic wording. Review flags in context, preserve useful comparisons and verify thresholds after rewriting. This tool cannot identify who wrote a deck.
 
 It supports quick and detailed workflows. Each slide has a purpose, a key message, supporting evidence, a visual form and a transition. Reviews distinguish file structure, rendered appearance and actual playback. Small revision requests preserve unrelated content and source files.
 
