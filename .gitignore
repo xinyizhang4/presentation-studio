@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+outputs/
+tmp/
+/examples/study-space/previews/
+/examples/study-space/output/study-space.pptx

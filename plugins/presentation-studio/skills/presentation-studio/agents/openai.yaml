@@ -1,0 +1,6 @@
+interface:
+  display_name: "Presentation Studio"
+  short_description: "把内容策划、叙事、页面设计、演讲适配与验收串成可复用的 PPT 工作流"
+  default_prompt: "使用 $presentation-studio，先检查已有材料与约定，再完成这次 PPT 的策划、制作或指定修改，并验证实际成品。"
+policy:
+  allow_implicit_invocation: true

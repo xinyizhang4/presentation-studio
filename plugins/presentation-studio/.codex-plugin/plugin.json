@@ -1,0 +1,20 @@
+{
+  "name": "presentation-studio",
+  "version": "0.1.0",
+  "description": "A Codex workflow skill for presentation storytelling, layout, delivery, evidence-based review and focused revisions.",
+  "author": {
+    "name": "xinyizhang4"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Presentation Studio",
+    "shortDescription": "从内容、叙事、页面到演讲与验收的 PPT 工作流",
+    "longDescription": "包含快速与精细模式、逐页简报、六份参考规范、团队演讲适配和增量修改协议。制作演示需使用当前环境的演示工具。",
+    "developerName": "xinyizhang4",
+    "category": "Education",
+    "capabilities": [],
+    "defaultPrompt": [
+      "使用 $presentation-studio，先检查已有材料和约定，再完成这次演示任务。"
+    ]
+  }
+}

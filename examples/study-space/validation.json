@@ -1,0 +1,45 @@
+{
+  "example": "study-space",
+  "version": "0.1.0",
+  "data": "虚构课程项目，五组模拟输入",
+  "planned_seconds": 240,
+  "pptx": {
+    "sha256": "61d5e28a3efcab242666baeaa8394a6ecbf209a869cb58c8407a7f1353f78858",
+    "slides": 7,
+    "reopened": true,
+    "layout_findings": 0,
+    "slides_with_notes_and_sources": 7,
+    "cover_matches_source_photo": true,
+    "native_connectors_slide_4": 3,
+    "native_table_rows_checked_slide_5": 5
+  },
+  "simulation": {
+    "command": "python3 examples/study-space/simulate.py",
+    "expected_results_matched": 5,
+    "total": 5,
+    "saved_results_match": true
+  },
+  "preview": {
+    "pdf_sha256": "d43f313e236f0e3836dc96624a97ddc51d442a15de4e2856e9ed8a42a883607d",
+    "pdf_pages": 7,
+    "slide_size_px": [
+      1920,
+      1080
+    ],
+    "reviewed_slides": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "pdf_embedded_images_match_preview_rgb": true
+  },
+  "limitations": [
+    "本次无界面 LibreOffice 导出时中文缺失，发布的 PDF 采用逐页静态画面。",
+    "未在 PowerPoint、WPS 或手机上进行实机放映。",
+    "讲述时长为估算，未进行现场试点。"
+  ]
+}

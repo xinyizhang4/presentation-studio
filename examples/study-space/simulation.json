@@ -1,0 +1,62 @@
+{
+  "data_kind": "fictional teaching fixtures",
+  "passed": 5,
+  "total": 5,
+  "results": [
+    {
+      "name": "正常余座",
+      "capacity": 30,
+      "occupied": 12,
+      "age_seconds": 20,
+      "expected_status": "可用",
+      "expected_free": 18,
+      "status": "可用",
+      "free": 18,
+      "passed": true
+    },
+    {
+      "name": "接近满座",
+      "capacity": 30,
+      "occupied": 27,
+      "age_seconds": 60,
+      "expected_status": "紧张",
+      "expected_free": 3,
+      "status": "紧张",
+      "free": 3,
+      "passed": true
+    },
+    {
+      "name": "全部占用",
+      "capacity": 30,
+      "occupied": 30,
+      "age_seconds": 40,
+      "expected_status": "已满",
+      "expected_free": 0,
+      "status": "已满",
+      "free": 0,
+      "passed": true
+    },
+    {
+      "name": "数据过期",
+      "capacity": 30,
+      "occupied": 12,
+      "age_seconds": 181,
+      "expected_status": "待更新",
+      "expected_free": null,
+      "status": "待更新",
+      "free": null,
+      "passed": true
+    },
+    {
+      "name": "计数无效",
+      "capacity": 30,
+      "occupied": 31,
+      "age_seconds": 20,
+      "expected_status": "待更新",
+      "expected_free": null,
+      "status": "待更新",
+      "free": null,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "page": 1,
+    "title": "出发前，先看看哪里有空座",
+    "purpose": "引入余座提示项目",
+    "message": "学生出发前需要知道哪里有空座，以及数据更新的时间。",
+    "sources": ["brief.md", "assets/source.json"],
+    "seconds": 20,
+    "visual": "左侧大标题，右侧 CC0 阅读室照片出血",
+    "transition": "提示能否帮助决策，取决于数据是否可靠"
+  },
+  {
+    "page": 2,
+    "title": "空座信息还需要一个更新时间",
+    "purpose": "把用户需求收束到可用性与时效",
+    "message": "过时的空座数字可能误导决策，界面需要同时说明时效。这是待验证的假设。",
+    "sources": ["brief.md"],
+    "seconds": 30,
+    "visual": "大字对照，较小的教学场景说明",
+    "transition": "将模糊需求改为可检验的规则"
+  },
+  {
+    "page": 3,
+    "title": "先定义可以被检验的规则",
+    "purpose": "明确教学参数、状态与异常条件",
+    "message": "本例设定有效期为 180 秒，余座数量决定已满、紧张或可用三种状态。",
+    "sources": ["brief.md", "simulate.py"],
+    "seconds": 40,
+    "visual": "180 秒大数字与分级规则",
+    "transition": "按照规则组织计算与异常处理"
+  },
+  {
+    "page": 4,
+    "title": "先校验，再计算余座",
+    "purpose": "说明正常与异常数据如何处理",
+    "message": "校验失败时只提示待更新，校验通过才计算并显示余座。",
+    "sources": ["simulate.py"],
+    "seconds": 35,
+    "visual": "可编辑流程与异常分支",
+    "transition": "用正常、满座、过期和无效输入检查流程"
+  },
+  {
+    "page": 5,
+    "title": "五个输入覆盖正常与异常状态",
+    "purpose": "展示实际运行的模拟测试结果",
+    "message": "五个模拟输入的输出都符合预期，现场计数准确性仍待验证。",
+    "sources": ["cases.json", "simulate.py", "simulation.json"],
+    "seconds": 50,
+    "visual": "原生可编辑测试表",
+    "transition": "将规则输出变成学生能快速读取的提示"
+  },
+  {
+    "page": 6,
+    "title": "余座与更新时间放在同一视线",
+    "purpose": "把数据状态转为用户界面",
+    "message": "第一个模拟输入对应余座 18 个、20 秒前更新。示意界面将两者并列展示。",
+    "sources": ["cases.json", "simulation.json"],
+    "seconds": 30,
+    "visual": "可编辑界面示意与注释",
+    "transition": "区分程序规则验证和真实现场验证"
+  },
+  {
+    "page": 7,
+    "title": "规则已验证，现场仍需试点",
+    "purpose": "总结已验证范围和下一步工作",
+    "message": "下一步在一间教室试点，用人工记录核对计数和更新时间。",
+    "sources": ["brief.md", "simulation.json"],
+    "seconds": 35,
+    "visual": "已验证与待验证的对照，克制结尾",
+    "transition": "讨论数据接入与现场验证方案"
+  }
+]
